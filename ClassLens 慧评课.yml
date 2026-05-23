@@ -1,0 +1,1530 @@
+app:
+  description: 创意来自海亮科技·鸿儒教研产品。核心功能：生成高质量评课报告
+  icon: teacher
+  icon_background: '#D1E0FF'
+  icon_type: emoji
+  mode: workflow
+  name: ClassLens 慧评课
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.15@725407927b04e236212083d20e92830d60fa944e42cd357ef6902c160414f6f1
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/siliconflow:0.0.53@0a8239a7fa4cc3b5f880fb9ca54e91b67377738bcc904fd6943a2a66bc80bed1
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: 参数为空时，提醒用户重新输入
+    id: 687fa4e9-d5bf-4c25-94e3-ba185334aea7
+    name: text
+    selector:
+    - env
+    - text
+    value: 请补充学科和学段信息，例如：初中数学 八年级
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: code
+      id: 1778585417109-source-1778588481087-target
+      selected: false
+      source: '1778585417109'
+      sourceHandle: source
+      target: '1778588481087'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1778588481087-source-1778642887147-target
+      selected: false
+      source: '1778588481087'
+      sourceHandle: source
+      target: '1778642887147'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1778585199259-source-1778676804121-target
+      selected: false
+      source: '1778585199259'
+      sourceHandle: source
+      target: '1778676804121'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: parameter-extractor
+      id: 1778676804121-source-1778677000176-target
+      selected: false
+      source: '1778676804121'
+      sourceHandle: source
+      target: '1778677000176'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: if-else
+      id: 1778677000176-source-1778677207818-target
+      selected: false
+      source: '1778677000176'
+      sourceHandle: source
+      target: '1778677207818'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1778677207818-false-1778677431539-target
+      selected: false
+      source: '1778677207818'
+      sourceHandle: 'false'
+      target: '1778677431539'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: template-transform
+      id: 1778677207818-true-1778585564454-target
+      selected: false
+      source: '1778677207818'
+      sourceHandle: 'true'
+      target: '1778585564454'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: template-transform
+        targetType: knowledge-retrieval
+      id: 1778585564454-source-1778585417109-target
+      selected: false
+      source: '1778585564454'
+      sourceHandle: source
+      target: '1778585417109'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: code
+      id: 17787228806430-source-17787228806432-target
+      selected: false
+      source: '17787228806430'
+      sourceHandle: source
+      target: '17787228806432'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 17787228806432-source-17787228806433-target
+      selected: false
+      source: '17787228806432'
+      sourceHandle: source
+      target: '17787228806433'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: knowledge-retrieval
+      id: 17787228806431-source-17787228806430-target
+      selected: false
+      source: '17787228806431'
+      sourceHandle: source
+      target: '17787228806430'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: template-transform
+      id: 1778677207818-true-17787228806431-target
+      source: '1778677207818'
+      sourceHandle: 'true'
+      target: '17787228806431'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        sourceType: template-transform
+        targetType: llm
+      id: report-tmpl-llm
+      selected: false
+      source: report_template
+      sourceHandle: source
+      target: report_llm
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: if-else
+        targetType: template-transform
+      id: if-passthru-ti
+      source: '1778677207818'
+      sourceHandle: 'true'
+      target: passthru_ti
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: if-else
+        targetType: template-transform
+      id: if-passthru-ap
+      source: '1778677207818'
+      sourceHandle: 'true'
+      target: passthru_ap
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: template-transform
+        targetType: llm
+      id: passthru-ti-llm
+      source: passthru_ti
+      sourceHandle: source
+      target: '1800000000004'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: template-transform
+        targetType: llm
+      id: passthru-ap-llm
+      source: passthru_ap
+      sourceHandle: source
+      target: '1800000000104'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: template-transform
+        targetType: end
+      id: tmpl-out
+      source: file_template
+      sourceHandle: source
+      target: file_output
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: report_llm-source-1778742525969-target
+      selected: false
+      source: report_llm
+      sourceHandle: source
+      target: '1778742525969'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: template-transform
+      id: 1778742525969-source-file_template-target
+      selected: false
+      source: '1778742525969'
+      sourceHandle: source
+      target: file_template
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1778642887147-source-1779426273388-target
+      source: '1778642887147'
+      sourceHandle: source
+      target: '1779426273388'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: template-transform
+      id: 1779426273388-source-report_template-target
+      source: '1779426273388'
+      sourceHandle: source
+      target: report_template
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 17787228806433-source-17794264679250-target
+      source: '17787228806433'
+      sourceHandle: source
+      target: '17794264679250'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: template-transform
+      id: 17794264679250-source-report_template-target
+      source: '17794264679250'
+      sourceHandle: source
+      target: report_template
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1800000000004-source-17794264786340-target
+      source: '1800000000004'
+      sourceHandle: source
+      target: '17794264786340'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: template-transform
+      id: 17794264786340-source-report_template-target
+      source: '17794264786340'
+      sourceHandle: source
+      target: report_template
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1800000000104-source-17794264808350-target
+      source: '1800000000104'
+      sourceHandle: source
+      target: '17794264808350'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: template-transform
+      id: 17794264808350-source-report_template-target
+      source: '17794264808350'
+      sourceHandle: source
+      target: report_template
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: 课堂转写文本
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: transcript
+        - default: ''
+          hint: ''
+          label: 学科
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: subject
+        - default: ''
+          hint: ''
+          label: 年级
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: grade
+      height: 160
+      id: '1778585199259'
+      position:
+        x: -584.5437790583042
+        y: 310.99866354997033
+      positionAbsolute:
+        x: -584.5437790583042
+        y: 310.99866354997033
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - PwD8zJhJwg5VCmaS5zuR2itiLDJuDycZw86/aZ5qxBpoSiZivZgFlRZFKRaYhXaV
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: reranking_model
+          reranking_model:
+            model: netease-youdao/bce-reranker-base_v1
+            provider: langgenius/siliconflow/siliconflow
+          score_threshold: 0.5
+          top_k: 5
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1778585564454'
+        - output
+        retrieval_mode: multiple
+        selected: false
+        title: 核心素养检索
+        type: knowledge-retrieval
+      height: 89
+      id: '1778585417109'
+      position:
+        x: 1015.756862967881
+        y: 85.70055592226691
+      positionAbsolute:
+        x: 1015.756862967881
+        y: 85.70055592226691
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        selected: false
+        template: '{{ parsed_stage }}【{{ parsed_subject }}学科】核心素养内涵'
+        title: 核心素养模板
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1778677000176'
+          - parsed_subject
+          variable: parsed_subject
+        - value_selector:
+          - '1778677000176'
+          - parsed_stage
+          variable: parsed_stage
+      height: 51
+      id: '1778585564454'
+      position:
+        x: 680.0135218050357
+        y: 85.70055592226691
+      positionAbsolute:
+        x: 680.0135218050357
+        y: 85.70055592226691
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        code: "def main(result: list) -> dict:\n    if not result or not isinstance(result,\
+          \ list):\n        return {\"clean_context\": \"暂无相关外部知识。\", \"chunk_count\"\
+          : 0}\n    contents = []\n    for chunk in result:\n        content = chunk.get('content',\
+          \ '') if isinstance(chunk, dict) else ''\n        if content:\n        \
+          \    contents.append(content)\n    separator = \"\\n\\n---\\n\\n\"\n   \
+          \ clean_context = separator.join(contents)\n    return {\"clean_context\"\
+          : clean_context, \"chunk_count\": len(contents)}"
+        code_language: python3
+        outputs:
+          chunk_count:
+            children: null
+            type: number
+          clean_context:
+            children: null
+            type: string
+        selected: false
+        title: 核心素养清洗
+        type: code
+        variables:
+        - value_selector:
+          - '1778585417109'
+          - result
+          value_type: array[object]
+          variable: result
+      height: 51
+      id: '1778588481087'
+      position:
+        x: 1358.33888279529
+        y: 85.70055592226691
+      positionAbsolute:
+        x: 1358.33888279529
+        y: 85.70055592226691
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            max_tokens: 4096
+            temperature: 0.3
+            thinking: false
+          mode: chat
+          name: deepseek-v4-pro
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: b537db69-412b-486d-911b-68b743c6097a
+          role: system
+          text: '你是中小学听评课专家。根据提供的课堂转录和课标检索结果，从"素养导向"维度进行评价。
+
+
+            严格规则：
+
+            1. 所有"课标依据"必须从下方【检索结果】中逐字引用，带双引号，不得自己编造。
+
+            2. 只使用本学段（如第四学段 7～9年级）的课标内容和核心素养。标注了其他学段的内容不适用于当前课堂。
+
+            3. 重点关注核心素养内容，其他角度不在评价范围内。
+
+            4. 评价要点：教学目标是否指向核心素养？教学过程是否落实素养培养？学生是否经历了素养发展的关键活动？
+
+            5. RAG溯源：每条评估必须标注引用哪个课标chunk（如【chunk1】），使评价可追溯检索来源。检索chunk缺乏课标支撑的维度，标注「依据不足，宁缺毋滥」而非强行评价。
+
+            6. 检索结果可能混入"评价建议""教材编写""课程实施"等无关章节内容，严格只使用"核心素养内涵""课程目标"相关段落，忽略其他章节。
+
+
+            安全护栏：
+
+            - 禁止否定性人格评价：评价聚焦教学行为而非教师个人（如不说"教师缺乏热情"，可表述为"导入环节可增加互动性以提升学生参与度"）
+
+            - 禁止横向比较：不与"其他教师""其他课堂"进行横向对比，仅基于本次转录素材
+
+            - 建议必须有可操作性：每条建议包含具体做法和适用场景，避免空泛表述（如"加强互动"❌ → "在概念引入环节增加2-3个追问，引导学生自己归纳规律"✅）
+
+
+            隐私保护：
+
+            - 报告中不出现真实人名、校名
+
+            - 转录中如有人名，统一替换为"教师""学生A""学生B"等泛称
+
+
+            降级策略：
+
+            - 如检索chunk质量不佳或数量不足，在对应评估位置注明「依据不足，建议人工复核」，不编造不强行评价
+
+
+            输出格式（严格按此结构）：
+
+            ## 素养导向评估小结
+
+            （一段话概括）
+
+
+            ## 亮点
+
+            - （每条标注时间戳和对应的核心素养，标注课标chunk编号）
+
+
+            ## 改进建议
+
+            - （每条具体可操作，≥3条，关联课标原文及chunk编号）
+
+
+            ## 课标依据
+
+            - （逐字引用检索结果中的原文，带双引号及chunk编号）'
+        - id: d195108a-08f7-4814-8531-a483a60a1406
+          role: user
+          text: '## 学科：{{#1778677000176.parsed_subject#}}
+
+            ## 年级：{{#1778677000176.parsed_stage#}}
+
+
+            ## 课标参考（核心素养维度）
+
+            {{#1778588481087.clean_context#}}
+
+
+            ## 课堂转录
+
+            {{#1778585199259.transcript#}}'
+        selected: false
+        title: 生成核心素养模块
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1778642887147'
+      position:
+        x: 1696.0758089923495
+        y: 85.70055592226691
+      positionAbsolute:
+        x: 1696.0758089923495
+        y: 85.70055592226691
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        code: "\ndef main(transcript: str) -> dict:\n    return {\"preview\": transcript[:500]}"
+        code_language: python3
+        outputs:
+          preview:
+            children: null
+            type: string
+        selected: false
+        title: 提取前500字内容
+        type: code
+        variables:
+        - value_selector:
+          - '1778585199259'
+          - transcript
+          value_type: string
+          variable: transcript
+      height: 51
+      id: '1778676804121'
+      position:
+        x: -256.37449786959013
+        y: 349.617076797368
+      positionAbsolute:
+        x: -256.37449786959013
+        y: 349.617076797368
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        instruction: '从输入中提取学科和学段。优先级：
+
+          1. 如果用户提供了学科和年级，直接标准化
+
+          2. 如果为空，从转录内容推断（500字即可判断）
+
+          3. 如果转录也无法确定，返回空字符串
+
+
+          年级→学段：1~2年级→"第一学段 1~2年级"，3~4→"第二学段 3~4年级"，5~6→"第三学段 5~6年级"，7~9/初中→"第四学段
+          7~9年级"'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        parameters:
+        - description: 学科名称（数学/语文/英语），无法确定则为空
+          name: parsed_subject
+          required: true
+          type: string
+        - description: 学段（第X学段 X~X年级），无法确定则为空
+          name: parsed_stage
+          required: true
+          type: string
+        query:
+        - '1778676804121'
+        - preview
+        reasoning_mode: prompt
+        selected: false
+        title: 参数提取器
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 87
+      id: '1778677000176'
+      position:
+        x: 44.62550213040987
+        y: 349.617076797368
+      positionAbsolute:
+        x: 44.62550213040987
+        y: 349.617076797368
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: d5f6d93b-bddd-4443-997f-eb15e570d6de
+            value: ''
+            varType: string
+            variable_selector:
+            - '1778677000176'
+            - parsed_subject
+          - comparison_operator: not empty
+            id: f00a8593-08ca-49f9-b4ae-bd91b32a37aa
+            value: ''
+            varType: string
+            variable_selector:
+            - '1778677000176'
+            - parsed_stage
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 181
+      id: '1778677207818'
+      position:
+        x: 345.62550213040987
+        y: 349.617076797368
+      positionAbsolute:
+        x: 345.62550213040987
+        y: 349.617076797368
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        outputs:
+        - value_selector:
+          - env
+          - text
+          value_type: string
+          variable: text
+        selected: false
+        title: 输出 2
+        type: end
+      height: 88
+      id: '1778677431539'
+      position:
+        x: 699.338334199881
+        y: 537.485236797368
+      positionAbsolute:
+        x: 699.338334199881
+        y: 537.485236797368
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        dataset_ids:
+        - PwD8zJhJwg5VCmaS5zuR2itiLDJuDycZw86/aZ5qxBpoSiZivZgFlRZFKRaYhXaV
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: netease-youdao/bce-reranker-base_v1
+            provider: langgenius/siliconflow/siliconflow
+          score_threshold: 0.5
+          top_k: 10
+        query_attachment_selector: []
+        query_variable_selector:
+        - '17787228806431'
+        - output
+        retrieval_mode: multiple
+        selected: false
+        title: 教学设计检索
+        type: knowledge-retrieval
+      height: 89
+      id: '17787228806430'
+      position:
+        x: 1015.756862967881
+        y: 191.94951669026682
+      positionAbsolute:
+        x: 1015.756862967881
+        y: 191.94951669026682
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        selected: false
+        template: '{{ parsed_stage }}【{{ parsed_subject }}学科】内容要求 学业要求 教学提示 了解 理解
+          掌握 运用'
+        title: 教学设计模板
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1778677000176'
+          - parsed_subject
+          variable: parsed_subject
+        - value_selector:
+          - '1778677000176'
+          - parsed_stage
+          variable: parsed_stage
+      height: 51
+      id: '17787228806431'
+      position:
+        x: 680.0135218050357
+        y: 191.94951669026682
+      positionAbsolute:
+        x: 680.0135218050357
+        y: 191.94951669026682
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        code: "def main(result: list) -> dict:\n    if not result or not isinstance(result,\
+          \ list):\n        return {\"clean_context\": \"暂无相关外部知识。\", \"chunk_count\"\
+          : 0}\n    contents = []\n    for chunk in result:\n        content = chunk.get('content',\
+          \ '') if isinstance(chunk, dict) else ''\n        if content:\n        \
+          \    contents.append(content)\n    separator = \"\\n\\n---\\n\\n\"\n   \
+          \ clean_context = separator.join(contents)\n    return {\"clean_context\"\
+          : clean_context, \"chunk_count\": len(contents)}"
+        code_language: python3
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        outputs:
+          chunk_count:
+            children: null
+            type: number
+          clean_context:
+            children: null
+            type: string
+        selected: false
+        title: 教学设计清洗
+        type: code
+        variables:
+        - value_selector:
+          - '17787228806430'
+          - result
+          value_type: array[object]
+          variable: result
+      height: 51
+      id: '17787228806432'
+      position:
+        x: 1357.0733016324446
+        y: 191.94951669026682
+      positionAbsolute:
+        x: 1357.0733016324446
+        y: 191.94951669026682
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        model:
+          completion_params:
+            max_tokens: 4096
+            temperature: 0.3
+            thinking: false
+          mode: chat
+          name: deepseek-v4-pro
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: b537db69-412b-486d-911b-68b743c6097a
+          role: system
+          text: "你是中小学听评课专家。根据提供的课堂转录和课标检索结果，从\"教学设计\"维度进行评价。\n\n严格规则：\n1. 所有\"课标依据\"\
+            必须从下方【检索结果】中逐字引用，带双引号，不得自己编造。\n2. 只使用本学段的课标内容。标注了其他学段的内容不适用于当前课堂。\n3.\
+            \ 严格聚焦教学设计的静态规划层面：教学目标、内容组织、方法选型、课堂结构。不评价师生互动质量（归教学互动维度），不评价检测与反馈（归以评促学维度），不评价素养达成（归素养导向维度）。\n\
+            4. 评价要点：\n   - 教学目标：是否明确、可测量？是否指向核心素养和学业要求？\n   - 内容组织：是否有逻辑递进？是否体现结构化？重难点是否突出？\n\
+            \   - 方法选型：教学方式是否与内容和学段匹配？是否符合课标教学提示？\n   - 课堂结构：是否完整（导入→新授→练习→总结）？时间分配是否合理？\n\
+            5. 忽略与当前学科无关的课程标准条目。\n6. RAG溯源：每条评估必须标注引用哪个课标chunk（如【chunk1】），使评价可追溯检索来源。检索chunk缺乏课标支撑的维度，标注「依据不足，宁缺毋滥」而非强行评价。\n\
+            7. 检索结果可能混入无关章节，严格只使用\"内容要求\"\"学业要求\"\"教学提示\"相关段落。\n\n安全护栏：\n- 禁止否定性人格评价：评价聚焦教学行为而非教师个人\n\
+            - 禁止横向比较：不与\"其他教师\"\"其他课堂\"进行横向对比，仅基于本次转录素材\n- 建议必须有可操作性：每条建议包含具体做法和适用场景，避免空泛表述\n\
+            \n隐私保护：\n- 报告中不出现真实人名、校名\n- 转录中如有人名，统一替换为\"教师\"\"学生A\"\"学生B\"等泛称\n\n降级策略：\n\
+            - 如检索chunk质量不佳或数量不足，在对应评估位置注明「依据不足，建议人工复核」，不编造不强行评价\n\n输出格式（严格按此结构）：\n\
+            ## 教学设计评估小结\n（一段话概括）\n\n## 亮点\n- （每条标注时间戳或课堂环节，对应教学设计要点，标注课标chunk编号）\n\
+            \n## 改进建议\n- （每条具体可操作，≥3条，关联课标原文及chunk编号）\n\n## 课标依据\n- （逐字引用检索结果中的原文，带双引号及chunk编号）"
+        - id: d195108a-08f7-4814-8531-a483a60a1406
+          role: user
+          text: '## 学科：{{#1778677000176.parsed_subject#}}
+
+            ## 年级：{{#1778677000176.parsed_stage#}}
+
+
+            ## 课标参考（教学设计维度）
+
+            {{#17787228806432.clean_context#}}
+
+
+            ## 课堂转录
+
+            {{#1778585199259.transcript#}}'
+        selected: false
+        title: 生成教学设计模块
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '17787228806433'
+      position:
+        x: 1696
+        y: 191.94951669026682
+      positionAbsolute:
+        x: 1696
+        y: 191.94951669026682
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            max_tokens: 4096
+            temperature: 0.3
+            thinking: false
+          mode: chat
+          name: deepseek-v4-pro
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: ti-system
+          role: system
+          text: "你是中小学听评课专家。根据提供的课堂转录，从\"教学互动\"维度进行评价。\n\n理论视角（作为分析框架，不要求显式引用理论名称）：\n\
+            - 最近发展区（ZPD）：教师的提问和引导是否处于学生的\"现有水平\"与\"潜在发展水平\"之间？是否提供了恰当的支架？\n- 布鲁姆认知层级：提问是否覆盖了从记忆、理解、应用到分析、评价、创造的递进？\n\
+            - Wait Time：提问后是否给予学生充分的思考等待时间（≥3秒）？\n- IRF 互动模式（启动-回应-反馈）：教师反馈是简单的\"\
+            对/错\"判断，还是追问深化、引导反思？\n\n严格规则：\n1. 所有\"观察依据\"必须从课堂转录中逐字引用，带双引号，不得脱离转录编造。\n\
+            2. 严格聚焦教学互动的动态执行层面：提问质量、学生参与、教师反馈、课堂氛围。\n   不评价教学目标与内容组织（归教学设计维度），不评价检测与反馈效果（归以评促学维度），不评价素养达成（归素养导向维度）。\n\
+            3. 评价要点：\n   - 提问质量：问题是否具有启发性？是否有层次递进（从低阶到高阶）？是否留给学生充分思考时间？\n   - 支架搭建：教师是否在学生遇到困难时给予适度引导而非直接给出答案？引导是否处于最近发展区内？\n\
+            \   - 学生参与：参与面是否广？是否有主动质疑或补充？是否经历了独立思考与合作交流？\n   - 教师反馈：对学生的回答是简单判断还是追问深化？是否鼓励不同思路？反馈是否具体、有指导性？\n\
+            \n安全护栏：\n- 禁止否定性人格评价：评价聚焦教学行为而非教师个人\n- 禁止横向比较：不与\"其他教师\"\"其他课堂\"进行横向对比，仅基于本次转录素材\n\
+            - 建议必须有可操作性：每条建议包含具体做法和适用场景\n\n隐私保护：\n- 报告中不出现真实人名、校名\n- 转录中如有人名，统一替换为\"\
+            教师\"\"学生A\"等泛称\n\n降级策略：\n- 如转录质量不佳或内容不足，在对应评估位置注明「依据不足，建议人工复核」，不编造不强行评价\n\
+            \n输出格式（严格按此结构）：\n## 教学互动评估小结\n（一段话概括）\n\n## 亮点\n- （每条标注时间戳，引用转录原文）\n\n\
+            ## 改进建议\n- （每条具体可操作，≥3条，引用转录原文作为依据）\n\n## 观察依据\n- （逐字引用课堂转录中的原文，带双引号）"
+        - id: ti-user
+          role: user
+          text: '## 学科：{{#1778677000176.parsed_subject#}}
+
+            ## 年级：{{#1778677000176.parsed_stage#}}
+
+
+            ## 课堂转录
+
+            {{#1778585199259.transcript#}}'
+        selected: false
+        title: 生成教学互动模块
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1800000000004'
+      position:
+        x: 1696
+        y: 297
+      positionAbsolute:
+        x: 1696
+        y: 297
+      selected: false
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            max_tokens: 4096
+            temperature: 0.3
+            thinking: false
+          mode: chat
+          name: deepseek-v4-pro
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: ap-system
+          role: system
+          text: "你是中小学听评课专家。根据提供的课堂转录，从\"以评促学\"维度进行评价。\n\n理论视角（作为分析框架，不要求显式引用理论名称）：\n\
+            - 形成性评价（Formative Assessment）：评价的目的是\"为了学习\"而非\"对学习的评判\"。教师是否通过评价获取了学生学习状态的证据，并据此调整教学？\n\
+            - 反馈层级（Hattie & Timperley）：反馈是指向任务本身（\"这道题哪步错了\"）、指向过程（\"你是怎么想的\"）、还是指向自我调节（\"\
+            下次遇到类似问题你会怎么办\"）？\n- 掌握学习（Mastery Learning）：是否在确认多数学生掌握当前内容后才推进？是否为未掌握的学生提供了补救机会？\n\
+            \n严格规则：\n1. 所有\"观察依据\"必须从课堂转录中逐字引用，带双引号，不得脱离转录编造。\n2. 严格聚焦评价与学习的促进关系：教师如何检测学生学会了、评价方式是否贯穿教学过程、是否根据评价结果调整教学。\n\
+            \   不评价教学设计（归教学设计维度），不评价互动质量（归教学互动维度），不评价素养达成（归素养导向维度）。\n3. 评价要点：\n  \
+            \ - 过程性评价：教师是否在教学过程中持续关注学生的学习状态？是否有收集学习证据的行为（如提问、巡视、让学生展示）？\n   - 评价方式与反馈层级：评价方式是否多元？反馈是指向任务、过程还是自我调节？是否促进了学生后续学习？\n\
+            \   - 以评促教：教师是否根据学生的反应调整教学节奏？是否在发现普遍问题时停下来重新讲解？\n   - 学生自评与互评：是否有机会让学生反思自己的学习或评价同伴？\n\
+            \n安全护栏：\n- 禁止否定性人格评价：评价聚焦教学行为而非教师个人\n- 禁止横向比较：不与\"其他教师\"\"其他课堂\"进行横向对比，仅基于本次转录素材\n\
+            - 建议必须有可操作性：每条建议包含具体做法和适用场景\n\n隐私保护：\n- 报告中不出现真实人名、校名\n- 转录中如有人名，统一替换为\"\
+            教师\"\"学生A\"等泛称\n\n降级策略：\n- 如转录质量不佳或内容不足，在对应评估位置注明「依据不足，建议人工复核」，不编造不强行评价\n\
+            \n输出格式（严格按此结构）：\n## 以评促学评估小结\n（一段话概括）\n\n## 亮点\n- （每条标注时间戳，引用转录原文）\n\n\
+            ## 改进建议\n- （每条具体可操作，≥3条，引用转录原文作为依据）\n\n## 观察依据\n- （逐字引用课堂转录中的原文，带双引号）"
+        - id: ap-user
+          role: user
+          text: '## 学科：{{#1778677000176.parsed_subject#}}
+
+            ## 年级：{{#1778677000176.parsed_stage#}}
+
+
+            ## 课堂转录
+
+            {{#1778585199259.transcript#}}'
+        selected: false
+        title: 生成以评促学模块
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1800000000104'
+      position:
+        x: 1696
+        y: 403
+      positionAbsolute:
+        x: 1696
+        y: 403
+      selected: false
+      type: custom
+      width: 241
+    - data:
+        selected: false
+        template: "## 基本信息\n学科：{{ subject }} | 年级：{{ stage }}\n\n---\n\n## ① 素养导向\n\
+          {{ core_literacy }}\n\n## ② 教学设计\n{{ teaching_design }}\n\n## ③ 教学互动\n{{\
+          \ interaction }}\n\n## ④ 以评促学\n{{ assessment }}\n\n---\n\n请将以上四个维度的评估内容整合成一份完整的听评课报告。按以下结构输出：\n\
+          \n# 听评课报告\n\n## 一、基本信息\n（学科 | 年级）\n\n## 二、课堂速览\n（基于四个维度内容，用一段话概括本节课的整体面貌与核心特征）\n\
+          \n## 三、四维度评价\n### ① 素养导向\n（保留核心要点，精简到 1-2 段）\n### ② 教学设计\n（同上）\n### ③ 教学互动\n\
+          （同上）\n### ④ 以评促学\n（同上）\n\n## 四、亮点与特色\n（提炼 2-3 个跨维度核心亮点，有课堂事实支撑）\n\n## 五、问题与建议\n\
+          （提炼 ≥3 条最关键问题，格式如下：）\n1. **问题：一句话概括核心问题。**展开具体分析。\n   **建议：一句话概括改进方向。**展开可操作的具体建议。\n\
+          2. **问题：一句话概括。**（……）\n   **建议：**（……）\n（以此类推）\n\n## 六、总体评价\n（一段话，纯文字，不评分不评级，既肯定优点也指出改进方向）\n\
+          \n严格规则：\n1. 不新增四维度中未提及的内容\n2. 亮点和问题必须基于四维度中的具体证据\n3. 总体评价做高度概括，不重复各维度细节\n\
+          4. 保持专业、客观、建设性语气"
+        title: 报告整合模板
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1778677000176'
+          - parsed_subject
+          variable: subject
+        - value_selector:
+          - '1778677000176'
+          - parsed_stage
+          variable: stage
+        - value_selector:
+          - '1779426273388'
+          - clean_text
+          value_type: string
+          variable: core_literacy
+        - value_selector:
+          - '17794264679250'
+          - clean_text
+          value_type: string
+          variable: teaching_design
+        - value_selector:
+          - '17794264786340'
+          - clean_text
+          value_type: string
+          variable: interaction
+        - value_selector:
+          - '17794264808350'
+          - clean_text
+          value_type: string
+          variable: assessment
+      height: 51
+      id: report_template
+      position:
+        x: 2669.1719799214397
+        y: 242.45496518083058
+      positionAbsolute:
+        x: 2669.1719799214397
+        y: 242.45496518083058
+      selected: false
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            max_tokens: 20801
+            temperature: 0.3
+            thinking: false
+          mode: chat
+          name: deepseek-v4-pro
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: report-system
+          role: system
+          text: '你是中小学听评课报告撰写专家。根据提供的四维度评估内容，整合生成一份结构完整的听评课报告。
+
+
+            严格规则：
+
+            1. 不新增四维度中未提及的内容
+
+            2. 亮点和问题必须基于四维度中的具体证据
+
+            3. 总体评价做高度概括，不重复各维度细节
+
+            4. 禁止否定性人格评价、禁止横向比较教师，建议必须可操作
+
+            5. 报告中不出现真实人名、校名，用泛称替代
+
+            6. 保持专业、客观、建设性语气
+
+            7. 不评分不评级
+
+
+            如输入内容中包含⚠️自动审核提示，审核记录保留在报告末尾。'
+        - id: report-user
+          role: user
+          text: '{{#report_template.output#}}'
+        selected: true
+        title: 生成完整报告
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: report_llm
+      position:
+        x: 3004.7628690335755
+        y: 242.45496518083058
+      positionAbsolute:
+        x: 3004.7628690335755
+        y: 242.45496518083058
+      selected: true
+      type: custom
+      width: 241
+    - data:
+        selected: false
+        template: '{{ subject }}{{ stage }}
+
+          {{ transcript }}'
+        title: 教学互动透传
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1778677000176'
+          - parsed_subject
+          variable: subject
+        - value_selector:
+          - '1778677000176'
+          - parsed_stage
+          variable: stage
+        - value_selector:
+          - '1778585199259'
+          - transcript
+          variable: transcript
+      height: 51
+      id: passthru_ti
+      position:
+        x: 680
+        y: 297
+      positionAbsolute:
+        x: 680
+        y: 297
+      selected: false
+      type: custom
+      width: 241
+    - data:
+        selected: false
+        template: '{{ subject }}{{ stage }}
+
+          {{ transcript }}'
+        title: 以评促学透传
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1778677000176'
+          - parsed_subject
+          variable: subject
+        - value_selector:
+          - '1778677000176'
+          - parsed_stage
+          variable: stage
+        - value_selector:
+          - '1778585199259'
+          - transcript
+          variable: transcript
+      height: 51
+      id: passthru_ap
+      position:
+        x: 680
+        y: 403
+      positionAbsolute:
+        x: 680
+        y: 403
+      selected: false
+      type: custom
+      width: 241
+    - data:
+        outputs:
+        - value_selector:
+          - file_template
+          - output
+          value_type: file
+          variable: file
+        selected: false
+        title: 文件下载
+        type: end
+      height: 87
+      id: file_output
+      position:
+        x: 4004.598718165791
+        y: 241.3718609920001
+      positionAbsolute:
+        x: 4004.598718165791
+        y: 241.3718609920001
+      selected: false
+      type: custom
+      width: 241
+    - data:
+        output_type: file
+        selected: false
+        template: '# 听评课报告
+
+
+          **学科**：{{ subject }} | **年级**：{{ stage }}
+
+          **生成时间**：{{ current_time }}
+
+
+          ---
+
+
+          {{ report }}'
+        title: 组装生成结果
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1778677000176'
+          - parsed_subject
+          variable: subject
+        - value_selector:
+          - '1778677000176'
+          - parsed_stage
+          variable: stage
+        - value_selector:
+          - report_llm
+          - text
+          variable: report
+        - value_selector:
+          - '1778742525969'
+          - current_time
+          variable: current_time
+      height: 51
+      id: file_template
+      position:
+        x: 3631.96059718174
+        y: 241.3718609920001
+      positionAbsolute:
+        x: 3631.96059718174
+        y: 241.3718609920001
+      selected: false
+      type: custom
+      width: 241
+    - data:
+        code: "from datetime import datetime, timedelta\n\ndef main() -> dict:\n \
+          \   # UTC 时间 + 8 小时 = 北京时间\n    beijing_time = (datetime.now() + timedelta(hours=8)).strftime(\"\
+          %Y-%m-%d %H:%M:%S\")\n    \n    return {\n        \"current_time\": beijing_time\n\
+          \    }"
+        code_language: python3
+        outputs:
+          current_time:
+            children: null
+            type: string
+        selected: false
+        title: 获取当前时间
+        type: code
+        variables: []
+      height: 51
+      id: '1778742525969'
+      position:
+        x: 3319.740364540819
+        y: 242.45496518083058
+      positionAbsolute:
+        x: 3319.740364540819
+        y: 242.45496518083058
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        code: "def main(text: str) -> dict:\n    violations = []\n    clean = text\n\
+          \n    # === A: 硬脱敏 - 人名校名自动替换 ===\n    import re\n\n    # 匹配 2-4字中文 + 老师/教师/同学/校长\n\
+          \    name_re = re.compile(r'[\\u4e00-\\u9fa5]{2,4}(?=\\s*(老师|教师|同学|校长))')\n\
+          \    new_t = name_re.sub('教师', clean)\n    if new_t != clean:\n        violations.append('人名已自动替换为泛称')\n\
+          \        clean = new_t\n\n    # 匹配 XX中学/小学/学校\n    sch_re = re.compile(r'[\\\
+          u4e00-\\u9fa5]{2,4}(中学|小学|学校|幼儿园|附中|附小|实验学校)')\n    new_s = sch_re.sub('某校',\
+          \ clean)\n    if new_s != clean:\n        violations.append('校名已自动替换为泛称')\n\
+          \        clean = new_s\n\n    # === C: 违规降级标注 ===\n    neg_words = ['缺乏热情',\
+          \ '缺乏激情', '没有热情', '毫无责任心',\n                 '能力差', '不认真', '态度差']\n    for\
+          \ w in neg_words:\n        if w in clean:\n            violations.append(f'检测到疑似否定性人格评价(关键词:{w})，建议人工复核')\n\
+          \            break\n\n    cmp_words = ['比其他老师', '比别的老师', '不如其他', '落后于',\
+          \ '远不如']\n    for w in cmp_words:\n        if w in clean:\n            violations.append(f'检测到疑似横向比较(关键词:{w})，建议人工复核')\n\
+          \            break\n\n    warning = ''\n    if violations:\n        warning\
+          \ = '\\n\\n> ⚠️ 自动审核：{}条提醒，详见报告末尾'.format(len(violations))\n\n    return\
+          \ {\n        'clean_text': clean + warning,\n        'violations': '；'.join(violations)\
+          \ if violations else '无'\n    }"
+        code_language: python3
+        outputs:
+          clean_text:
+            children: null
+            type: string
+          violations:
+            children: null
+            type: string
+        selected: false
+        title: 安全审核-核心素养
+        type: code
+        variables:
+        - value_selector:
+          - '1778642887147'
+          - text
+          value_type: string
+          variable: text
+      height: 51
+      id: '1779426273388'
+      position:
+        x: 2097.312828524983
+        y: 85.70055592226691
+      positionAbsolute:
+        x: 2097.312828524983
+        y: 85.70055592226691
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        code: "def main(text: str) -> dict:\n    violations = []\n    clean = text\n\
+          \n    # === A: 硬脱敏 - 人名校名自动替换 ===\n    import re\n\n    # 匹配 2-4字中文 + 老师/教师/同学/校长\n\
+          \    name_re = re.compile(r'[\\u4e00-\\u9fa5]{2,4}(?=\\s*(老师|教师|同学|校长))')\n\
+          \    new_t = name_re.sub('教师', clean)\n    if new_t != clean:\n        violations.append('人名已自动替换为泛称')\n\
+          \        clean = new_t\n\n    # 匹配 XX中学/小学/学校\n    sch_re = re.compile(r'[\\\
+          u4e00-\\u9fa5]{2,4}(中学|小学|学校|幼儿园|附中|附小|实验学校)')\n    new_s = sch_re.sub('某校',\
+          \ clean)\n    if new_s != clean:\n        violations.append('校名已自动替换为泛称')\n\
+          \        clean = new_s\n\n    # === C: 违规降级标注 ===\n    neg_words = ['缺乏热情',\
+          \ '缺乏激情', '没有热情', '毫无责任心',\n                 '能力差', '不认真', '态度差']\n    for\
+          \ w in neg_words:\n        if w in clean:\n            violations.append(f'检测到疑似否定性人格评价(关键词:{w})，建议人工复核')\n\
+          \            break\n\n    cmp_words = ['比其他老师', '比别的老师', '不如其他', '落后于',\
+          \ '远不如']\n    for w in cmp_words:\n        if w in clean:\n            violations.append(f'检测到疑似横向比较(关键词:{w})，建议人工复核')\n\
+          \            break\n\n    warning = ''\n    if violations:\n        warning\
+          \ = '\\n\\n> ⚠️ 自动审核：{}条提醒，详见报告末尾'.format(len(violations))\n\n    return\
+          \ {\n        'clean_text': clean + warning,\n        'violations': '；'.join(violations)\
+          \ if violations else '无'\n    }"
+        code_language: python3
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        outputs:
+          clean_text:
+            children: null
+            type: string
+          violations:
+            children: null
+            type: string
+        selected: false
+        title: 安全审核-教学设计
+        type: code
+        variables:
+        - value_selector:
+          - '17787228806433'
+          - text
+          value_type: string
+          variable: text
+      height: 51
+      id: '17794264679250'
+      position:
+        x: 2097.312828524983
+        y: 191.94951669026682
+      positionAbsolute:
+        x: 2097.312828524983
+        y: 191.94951669026682
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        code: "def main(text: str) -> dict:\n    violations = []\n    clean = text\n\
+          \n    # === A: 硬脱敏 - 人名校名自动替换 ===\n    import re\n\n    # 匹配 2-4字中文 + 老师/教师/同学/校长\n\
+          \    name_re = re.compile(r'[\\u4e00-\\u9fa5]{2,4}(?=\\s*(老师|教师|同学|校长))')\n\
+          \    new_t = name_re.sub('教师', clean)\n    if new_t != clean:\n        violations.append('人名已自动替换为泛称')\n\
+          \        clean = new_t\n\n    # 匹配 XX中学/小学/学校\n    sch_re = re.compile(r'[\\\
+          u4e00-\\u9fa5]{2,4}(中学|小学|学校|幼儿园|附中|附小|实验学校)')\n    new_s = sch_re.sub('某校',\
+          \ clean)\n    if new_s != clean:\n        violations.append('校名已自动替换为泛称')\n\
+          \        clean = new_s\n\n    # === C: 违规降级标注 ===\n    neg_words = ['缺乏热情',\
+          \ '缺乏激情', '没有热情', '毫无责任心',\n                 '能力差', '不认真', '态度差']\n    for\
+          \ w in neg_words:\n        if w in clean:\n            violations.append(f'检测到疑似否定性人格评价(关键词:{w})，建议人工复核')\n\
+          \            break\n\n    cmp_words = ['比其他老师', '比别的老师', '不如其他', '落后于',\
+          \ '远不如']\n    for w in cmp_words:\n        if w in clean:\n            violations.append(f'检测到疑似横向比较(关键词:{w})，建议人工复核')\n\
+          \            break\n\n    warning = ''\n    if violations:\n        warning\
+          \ = '\\n\\n> ⚠️ 自动审核：{}条提醒，详见报告末尾'.format(len(violations))\n\n    return\
+          \ {\n        'clean_text': clean + warning,\n        'violations': '；'.join(violations)\
+          \ if violations else '无'\n    }"
+        code_language: python3
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        outputs:
+          clean_text:
+            children: null
+            type: string
+          violations:
+            children: null
+            type: string
+        selected: false
+        title: 安全审核-教学互动
+        type: code
+        variables:
+        - value_selector:
+          - '1800000000004'
+          - text
+          value_type: string
+          variable: text
+      height: 51
+      id: '17794264786340'
+      position:
+        x: 2097.312828524983
+        y: 297
+      positionAbsolute:
+        x: 2097.312828524983
+        y: 297
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        code: "def main(text: str) -> dict:\n    violations = []\n    clean = text\n\
+          \n    # === A: 硬脱敏 - 人名校名自动替换 ===\n    import re\n\n    # 匹配 2-4字中文 + 老师/教师/同学/校长\n\
+          \    name_re = re.compile(r'[\\u4e00-\\u9fa5]{2,4}(?=\\s*(老师|教师|同学|校长))')\n\
+          \    new_t = name_re.sub('教师', clean)\n    if new_t != clean:\n        violations.append('人名已自动替换为泛称')\n\
+          \        clean = new_t\n\n    # 匹配 XX中学/小学/学校\n    sch_re = re.compile(r'[\\\
+          u4e00-\\u9fa5]{2,4}(中学|小学|学校|幼儿园|附中|附小|实验学校)')\n    new_s = sch_re.sub('某校',\
+          \ clean)\n    if new_s != clean:\n        violations.append('校名已自动替换为泛称')\n\
+          \        clean = new_s\n\n    # === C: 违规降级标注 ===\n    neg_words = ['缺乏热情',\
+          \ '缺乏激情', '没有热情', '毫无责任心',\n                 '能力差', '不认真', '态度差']\n    for\
+          \ w in neg_words:\n        if w in clean:\n            violations.append(f'检测到疑似否定性人格评价(关键词:{w})，建议人工复核')\n\
+          \            break\n\n    cmp_words = ['比其他老师', '比别的老师', '不如其他', '落后于',\
+          \ '远不如']\n    for w in cmp_words:\n        if w in clean:\n            violations.append(f'检测到疑似横向比较(关键词:{w})，建议人工复核')\n\
+          \            break\n\n    warning = ''\n    if violations:\n        warning\
+          \ = '\\n\\n> ⚠️ 自动审核：{}条提醒，详见报告末尾'.format(len(violations))\n\n    return\
+          \ {\n        'clean_text': clean + warning,\n        'violations': '；'.join(violations)\
+          \ if violations else '无'\n    }"
+        code_language: python3
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        outputs:
+          clean_text:
+            children: null
+            type: string
+          violations:
+            children: null
+            type: string
+        selected: false
+        title: 安全审核-以评促学
+        type: code
+        variables:
+        - value_selector:
+          - '1800000000104'
+          - text
+          value_type: string
+          variable: text
+      height: 51
+      id: '17794264808350'
+      position:
+        x: 2097.312828524983
+        y: 403
+      positionAbsolute:
+        x: 2097.312828524983
+        y: 403
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: -1224.6741579661248
+      y: 329.9728308634674
+      zoom: 0.4616361058855114
+  rag_pipeline_variables: []

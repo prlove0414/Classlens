@@ -1,0 +1,9 @@
+# 原始课标 PDF（227MB，仅参考用，不上传）
+datas_unhandled/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+*.pyo
